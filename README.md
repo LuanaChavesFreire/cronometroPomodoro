@@ -1,50 +1,20 @@
-# Welcome to your Expo app 👋
+# 🍅 Cronômetro Pomodoro
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Um aplicativo mobile desenvolvido em React Native para a técnica Pomodoro, ajudando você a gerenciar seu tempo entre períodos de foco e descanso.
 
-## Get started
+## ✨ Funcionalidades
 
-1. Install dependencies
+- ⏰ **Timer Pomodoro**: 25 minutos de trabalho focado
+- ☕ **Timer de Descanso**: 5 minutos de pausa
+- 🔔 **Sistema de Notificações**: Alertas sonoros e visuais
+- 📱 **Interface Intuitiva**: Design simples e fácil de usar
+- ⚡ **Controles Rápidos**: Iniciar, pausar e reiniciar
+- 🔄 **Alternância Automática**: Transição automática entre trabalho e descanso
 
-   ```bash
-   npm install
-   ```
+## 🛠️ Tecnologias Utilizadas
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **React Native** - Framework para desenvolvimento mobile
+- **Expo** - Plataforma para desenvolvimento React Native
+- **Expo Notifications** - Sistema de notificações
+- **Expo Device** - Informações do dispositivo
+- **Expo Constants** - Constantes do ambiente Expo
