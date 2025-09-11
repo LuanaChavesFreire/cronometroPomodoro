@@ -1,30 +1,36 @@
 import { useState } from "react";
 import { Timer } from "react-native-stopwatch-timer";
+import { enviarNotificacao } from "../notificacoes/notificacao"; 
 
 export function usePomodoro() {
-    const tempoTrabalho = 25 * 60 * 1000;
-    const tempoDescanso = 5 * 60 * 1000;
-
-    const [duration, setDuration] = useState(tempoTrabalho);
-    const [timerStart, setTimerStart] = useState(false);
-    const [timerReset, setTimerReset] = useState(false);
+  const tempoTrabalho = 25 * 60 * 1000;
+  const tempoDescanso = 5 * 60 * 1000;
+  const [duration, setDuration] = useState(tempoTrabalho);
+  const [timerStart, setTimerStart] = useState(false);
+  const [timerReset, setTimerReset] = useState(false);
+  const [isWorkTimer, setIsWorkTimer] = useState(true);
+  //adiciona um estado para controlar se a notificação já foi enviada
+  const [hasNotified, setHasNotified] = useState(false); 
 
     const handleFinish = () => {
-        if (duration === tempoTrabalho) {// cabo os 30 vai para 5
+        if (isWorkTimer) { 
+            enviarNotificacao("Momento de foco acabou!", "Hora sua pausa de 5 minutos!");
             setDuration(tempoDescanso);
-            setTimerReset(true);
-            setTimeout(() => {
-                setTimerReset(false);
-                setTimerStart(true);
-            }, 100);
+            setIsWorkTimer(false);
         } 
-        else {// cabo os 5
-            console.log("Ciclo completo!");
-            setTimerStart(false);
-            setDuration(tempoTrabalho); // volta para 30 pro próximo ciclo
-            setTimerReset(true);
-            setTimeout(() => setTimerReset(false), 100);
+        else { 
+            enviarNotificacao("Pausa Encerrada!", "Hora de voltar pro trabalho!");
+            setDuration(tempoTrabalho);
+            setIsWorkTimer(true);
         }
+        
+        // As ações de reset do timer
+        setTimerReset(true);
+        setTimeout(() => {
+            setTimerReset(false);
+            // Inicia o próximo timer automaticamente
+            setTimerStart(true);
+        }, 100);
     };
 
     const Cronometro = () => (
@@ -40,14 +46,19 @@ export function usePomodoro() {
         />
     );
 
-    return {
-        Cronometro,
-        start: () => setTimerStart(true),
-        stop: () => {
-            setTimerStart(false);
-            setTimerReset(true);
-            setTimeout(() => setTimerReset(false), 100);
-            setDuration(tempoTrabalho);
-        },
-    };
+  return {
+    Cronometro,
+    start: () => {
+        setTimerStart(true);
+        enviarNotificacao("Timer Iniciado!", isWorkTimer ? "Seu ciclo de foco começou." : "Sua pausa começou.");
+        setHasNotified(false); //zera o sinalizador para o novo ciclo
+    },
+    stop: () => {
+        setTimerStart(false);
+        setTimerReset(true);
+        setTimeout(() => setTimerReset(false), 100);
+        setDuration(tempoTrabalho);
+        setIsWorkTimer(true);
+    },
+  };
 }

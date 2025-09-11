@@ -1,9 +1,15 @@
 import { Text, View, TouchableOpacity, Image } from "react-native";
+import { useEffect } from "react";
 import styles from "./assets/styles/estilos";
 import { usePomodoro } from "./utils/cronometro/cronometro";
+import { pedirPermissao } from "./utils/notificacoes/notificacao";
 
 export default function Index() {
   const { Cronometro, start, pause, stop } = usePomodoro();
+
+  useEffect(() => {
+    pedirPermissao();
+  }, []);
 
   return (
     <View style={styles.container}>
