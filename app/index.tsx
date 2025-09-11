@@ -5,7 +5,7 @@ import { usePomodoro } from "./utils/cronometro/cronometro";
 import { pedirPermissao } from "./utils/notificacoes/notificacao";
 
 export default function Index() {
-  const { Cronometro, start, pause, stop } = usePomodoro();
+  const { Cronometro, start, stop } = usePomodoro();
 
   useEffect(() => {
     pedirPermissao();
